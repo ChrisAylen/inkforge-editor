@@ -1,4 +1,20 @@
-/** SVG icons for the toolbar. */
+/**
+ * SVG icons for the toolbar.
+ *
+ * Provenance:
+ * - The following icons are derived from Feather Icons (https://feathericons.com),
+ *   licensed under the MIT License (c) Cole Bemis and other contributors:
+ *   BoldIcon, ItalicIcon, UnderlineIcon, StrikethroughIcon, LinkIcon,
+ *   AlignLeftIcon, AlignCenterIcon, AlignRightIcon, AlignJustifyIcon, IndentIcon,
+ *   OutdentIcon, ImageIcon, VideoIcon, CodeIcon, HorizontalRuleIcon, UndoIcon,
+ *   RedoIcon, MentionIcon, CommentIcon, TrackChangesIcon, FullscreenIcon,
+ *   DarkModeIcon, LightModeIcon.
+ *   (RemoveLinkIcon is a Feather-derived link path plus an added slash line;
+ *   BulletListIcon is a Feather-style list composed with custom circles.)
+ * - All other icons in this file are original to this project.
+ *
+ * See THIRD_PARTY_NOTICES.md for the full Feather Icons copyright and licence.
+ */
 import React from 'react';
 
 interface IconProps {
