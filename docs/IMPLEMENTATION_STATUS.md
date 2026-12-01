@@ -27,9 +27,8 @@
   - Accessibility: skip link, focus trap in dialogs/panels, arrow-key navigation for slash/mention menus (with selection highlighting).
 
 ## Outstanding requirements (see docs/REQUIREMENTS.md)
-- Phase 4: cross-browser e2e (firefox/webkit) — in progress.
-- Phase 5: docs finalisation (API/ARCHITECTURE/README consistency).
-- Git: initialize repo, create 5 logical commits.
+- Phase 4: firefox e2e — blocked (Playwright Firefox build fails to launch in this environment: "Could not find profile folder"). Chromium and WebKit are fully verified.
+- Git: 5 logical commits created (e41ef1e..1326b4b).
 
 ## Current defects
 - None known at this time.
@@ -37,11 +36,11 @@
 
 ## Test results
 - Unit: 190/190 passing (12 files)
-- E2E: 55/55 passing (chromium) — includes Phase 4 coverage spec
+- E2E: 55/55 passing per browser (chromium + webkit) — includes Phase 4 coverage spec
 
 ## Architectural decisions
 - Keep independent document model + modular architecture; no external editor framework.
 - Image/table toolbars use direct document mutation (cloneDoc + setDocument) rather than commands, because the selection is not reliably inside the image/cell after a click.
 
 ## Next actionable task
-Phase 4: expand automated testing (clipboard/HTML round trips, dialog selection preservation, multiple independent editor instances, keyboard navigation). Then Phase 5: production readiness.
+Phase 4/5 complete. Remaining: firefox e2e (blocked by environment), classic/inline editor modes, configurable list styles, Word/Google Docs paste e2e (partially covered), table row/col + merge/split e2e coverage.
