@@ -1,49 +1,33 @@
 # Rich Text Editor
 
-A production-quality rich text editor built from scratch with TypeScript, React, and Vite. Inspired by CKEditor 5 — but built independently, without using CKEditor, TinyMCE, TipTap, ProseMirror, Lexical, Quill, or any other existing rich text editing framework.
+A modular, independent rich text editor built from scratch with TypeScript, React, and Vite. It is **not** affiliated with, endorsed by, or derived from CKEditor, CKSource, TinyMCE, TipTap, ProseMirror, Lexical, Quill or any other commercial or open-source editor provider.
+
+> **Status: beta.** The editor is functional and covered by unit and end-to-end tests, but it is not yet a production-hardened release. See [Known limitations](#known-limitations).
 
 ## Features
 
-- **Text formatting** — bold, italic, underline, strikethrough, superscript, subscript, font family + size, text + background colors, clear formatting
-- **Blocks** — paragraphs, H1–H6, blockquotes, code blocks, horizontal rules, text alignment, indentation
-- **Lists** — bulleted, numbered, nested, task lists, configurable list styles
-- **Tables** — visual insertion, add/remove rows/columns, merge/split cells, header rows/columns, cell alignment + background colors, resizable columns
-- **Images/media** — upload, URL insertion, drag-and-drop, resizing, alignment, captions/alt, video/media embedding
-- **Links** — insert/edit/remove, configurable target, auto URL detection
-- **Editing** — undo/redo, find/replace, keyboard shortcuts, word/char counts, clipboard, paste-as-plain-text, clean paste, HTML source editing, select all, fullscreen
-- **Advanced** — autosave, import/export, markdown shortcuts, mentions, slash commands, comments/annotations, track changes with accept/reject
-- **UI** — configurable toolbar groups, dropdown menus, contextual floating toolbars, accessible dialogs/popovers, tooltips with keyboard shortcuts, light/dark themes, classic/inline/distraction-free modes
-- **Security** — sanitized imported/pasted HTML, XSS prevention, upload validation, configurable file size/type limits, unsafe URL rejection
-- **Architecture** — modular document model (DOM-independent), schema + validation, command execution system, selection/cursor management, transaction-based updates, undo/redo history, HTML parse/serialize, plugin registration system, rendering layer, event system, public JS/TS API
+- Text formatting: bold, italic, underline, strikethrough, superscript, subscript, font family/size, text and background colors
+- Blocks: paragraphs, H1–H6, blockquotes, code blocks with syntax highlighting, horizontal rules, alignment, indentation
+- Lists: bulleted, numbered, nested, task lists
+- Tables: insertion, add/remove rows/columns, merge/split cells, header rows/columns, cell alignment and background colors, resizable columns
+- Images/media: upload, URL insertion, drag-and-drop, resizing, alignment, captions/alt text, video embedding
+- Links: insert/edit/remove, configurable target, auto URL detection
+- Editing: undo/redo, find/replace, keyboard shortcuts, word/char counts, clipboard, paste-as-plain-text, clean paste, HTML source editing, fullscreen
+- Advanced: autosave, import/export, markdown shortcuts, mentions, slash commands, comments, track changes with accept/reject
+- UI: configurable toolbar groups, dropdown menus, contextual toolbars, accessible dialogs/popovers, tooltips, light/dark themes, classic/inline/distraction-free modes
+- Security: sanitized imported/pasted HTML, XSS prevention, upload validation, unsafe URL rejection
 
-## Quick start
+## Installation
 
 ```bash
-# Install dependencies
 pnpm install
-
-# Start the dev server
-pnpm dev
-
-# Run unit tests
-pnpm test
-
-# Run e2e tests (requires Playwright browsers)
-pnpm exec playwright install chromium
-pnpm test:e2e
-
-# Build for production
-pnpm build
 ```
 
-The demo app runs at `http://localhost:5173`.
-
-## Usage
-
-### React component
+## Quick start (React)
 
 ```tsx
-import { RichTextEditor } from './src/react';
+import { RichTextEditor } from 'rich-text-editor/react';
+import 'rich-text-editor/style.css';
 
 function App() {
   return (
@@ -58,62 +42,55 @@ function App() {
 }
 ```
 
-### Core API
+## Standalone editor API
 
 ```ts
-import { Editor, toggleMark } from './src/editor';
+import { Editor, toggleMark } from 'rich-text-editor';
 
 const editor = new Editor({ content: '<p>Hello</p>' });
-
-// Run a command
 editor.runCommand(toggleMark('bold'), 'bold');
-
-// Get the document
 const html = editor.exportHTML();
-
-// Listen to events
 editor.on('change', (doc) => console.log('changed'));
 ```
 
-## Architecture
+## Configuration
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full architecture documentation.
+The React component accepts props such as `content`, `onChange`, `darkMode`, `showToolbar`, `showStatusBar`, `toolbarGroups`, and `mode` (classic / inline / distraction-free). See [docs/API.md](docs/API.md) for the full reference.
 
-## API reference
+The core `Editor` accepts options including initial content, plugins, storage backends and event listeners. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-See [docs/API.md](docs/API.md) for the full public API reference.
+## Plugin development
 
-## Example plugin
+Plugins register with the editor via `definePlugin` and the `PluginManager`. See [examples/custom-plugin.ts](examples/custom-plugin.ts) and [docs/API.md](docs/API.md).
 
-See [examples/custom-plugin.ts](examples/custom-plugin.ts) for an example custom plugin.
+## Browser compatibility
 
-## Example app
+Chromium and WebKit are verified via Playwright e2e tests. Firefox is not yet verified in this environment (see docs/IMPLEMENTATION_STATUS.md). Modern browsers with ES2022 support are expected to work.
 
-A separate example app that consumes the **built library** (`dist-lib/`) lives in [examples/app](examples/app). It is a standalone Vite project that imports `rich-text-editor/react` and `rich-text-editor/style.css` from the built output.
+## Testing and build
 
 ```bash
-# Build the library
-pnpm build:lib
-
-# Install and run the example app
-cd examples/app
-pnpm install --ignore-workspace
-pnpm dev
+pnpm test          # unit tests (Vitest + jsdom)
+pnpm test:e2e      # e2e tests (Playwright; requires pnpm exec playwright install chromium webkit)
+pnpm typecheck     # TypeScript checking
+pnpm build         # demo build
+pnpm build:lib     # library build (dist-lib/) + type declarations
 ```
 
-## Testing
+## Known limitations
 
-- **Unit tests** (Vitest + jsdom): `pnpm test` — 190 tests covering the model, commands, schema, sanitization, history, HTML parse/serialize, selection, markdown, and the editor core.
-- **E2E tests** (Playwright + Chromium/WebKit): `pnpm test:e2e` — 55 tests per browser covering the full UI workflows (toolbar, typing, undo/redo, dark mode, source view, fullscreen, dialogs, slash/mention menus, tables, images, comments, track changes, clipboard, import/export, help menu, multiple instances).
+- Beta quality: not yet production-hardened. Firefox e2e coverage is blocked in the current environment.
+- Syntax highlighting is a regex-based tokenizer, not a full parser.
+- Some table/list e2e scenarios remain partially covered.
 
-## Security
+## AI development transparency
 
-- All imported/pasted HTML is sanitized via `sanitizeDoc` (recursive).
-- URLs are validated via `sanitizeUrl` — `javascript:` and `data:` URLs are rejected (except safe image data URLs).
-- Colors are validated via `sanitizeColor` (hex/rgb/hsl/named subset).
-- Font values are validated via `sanitizeFontValue`.
-- Upload validation: file type and size limits are enforced in the React layer.
+This application was developed using AI-assisted software engineering. The primary development model was Inkling 2 Mini, hosted locally using Unsloth Studio and DeepSeek Harness. Requirements, development direction, review and acceptance testing were provided by the project maintainer. The application is an independent implementation and does not incorporate CKEditor as its editing engine.
 
-## License
+## Licensing and attribution
 
-MIT
+Released under the [MIT License](LICENSE). Third-party notices, including Feather Icons attribution, are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). See [docs/LICENSING.md](docs/LICENSING.md) for the licensing assessment.
+
+## Contribution
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Be kind — see [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
