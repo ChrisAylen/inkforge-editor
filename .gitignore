@@ -1,9 +1,40 @@
+# Dependencies
 node_modules/
+.pnpm-store/
+
+# Build output
 dist/
 dist-lib/
+dist-ssr/
+*.local
+
+# Test artifacts
 test-results/
 playwright-report/
-*.local
-.DS_Store
+coverage/
+
+# Playwright browsers (workspace-local)
 .playwright-browsers/
-.pnpm-store/
+
+# Editor/OS
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Temp
+tmp/
+.tmp/

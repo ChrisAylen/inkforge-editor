@@ -9,7 +9,7 @@ test.describe('Image toolbar', () => {
   test('insert image and show image toolbar', async ({ page }) => {
     // Insert an image via the image dialog
     await page.locator('.rte-toolbar button[title="Insert image"]').click();
-    await page.locator('.rte-dialog input[type="url"]').fill('https://picsum.photos/400/300');
+    await page.locator('.rte-dialog input[type="url"]').fill('/fixtures/test-image.svg');
     await page.locator('.rte-dialog-button.primary').click();
     await expect(page.locator('.rte-content img')).toBeVisible({ timeout: 10000 });
     // Click the image to show the toolbar
