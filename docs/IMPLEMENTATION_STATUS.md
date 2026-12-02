@@ -31,7 +31,7 @@
 - Git: 5 logical commits created (e41ef1e..1326b4b).
 
 ## Current defects
-- None known at this time.
+- Known defects (see README.md): removing list formatting from an individual list item can discard surrounding list items; nested list indentation/outdentation unreliable; table merging limited to adjacent horizontal cells; table splitting limited with complex spans.
 - Fixed (Phase 4): link insertion after dialog submit failed because textNodesInRange used a path-length comparison that excluded text nodes whose parent path was a prefix of the selection path. Replaced with proper path/offset position comparison; both failing clipboard-dialog e2e tests now pass.
 
 ## Test results

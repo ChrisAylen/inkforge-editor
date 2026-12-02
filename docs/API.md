@@ -146,6 +146,10 @@ import { RichTextEditor } from 'rich-text-editor/react';
 | `showToolbar` | `boolean` | `true` | Show toolbar |
 | `readOnly` | `boolean` | `false` | Read-only mode |
 | `maxWidth` | `string` | — | Max width |
+| `distractionFree` | `boolean` | `false` | Hide toolbar/status bar, center content |
+| `toolbarGroups` | `string[]` | — | Filter toolbar groups (history, block, inline, text, lists, links-media, blocks, tables, document) |
+
+Note: classic and inline editor modes are not fully implemented; only distraction-free mode is available. Configurable link targets are not implemented — links render with `target="_blank"`.
 
 ## Plugins
 

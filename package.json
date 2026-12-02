@@ -1,6 +1,6 @@
 {
   "name": "rich-text-editor",
-  "version": "0.1.0",
+  "version": "0.1.0-alpha.1",
   "description": "A modular, independent rich text editor built from scratch (TypeScript, React, Vite).",
   "license": "MIT",
   "packageManager": "pnpm@11.24.0",

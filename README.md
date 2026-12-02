@@ -1,20 +1,30 @@
 # Rich Text Editor
 
+> **EXPERIMENTAL SOFTWARE**
+>
+> This project is an experimental, AI-assisted implementation of
+> a rich text editor. Although it has substantial automated test
+> coverage and has undergone manual testing, it is not currently
+> recommended for production use.
+>
+> Users should exercise caution when editing important documents
+> and retain independent backups of their content.
+
 A modular, independent rich text editor built from scratch with TypeScript, React, and Vite. It is **not** affiliated with, endorsed by, or derived from CKEditor, CKSource, TinyMCE, TipTap, ProseMirror, Lexical, Quill or any other commercial or open-source editor provider.
 
-> **Status: beta.** The editor is functional and covered by unit and end-to-end tests, but it is not yet a production-hardened release. See [Known limitations](#known-limitations).
+> **Status: experimental (0.1.0-alpha.1).** The editor is functional and covered by unit and end-to-end tests, but it is not production-hardened. See [Known issues and limitations](#known-issues-and-limitations).
 
 ## Features
 
 - Text formatting: bold, italic, underline, strikethrough, superscript, subscript, font family/size, text and background colors
-- Blocks: paragraphs, H1–H6, blockquotes, code blocks with syntax highlighting, horizontal rules, alignment, indentation
-- Lists: bulleted, numbered, nested, task lists
-- Tables: insertion, add/remove rows/columns, merge/split cells, header rows/columns, cell alignment and background colors, resizable columns
+- Blocks: paragraphs, H1–H6, blockquotes, code blocks with syntax highlighting (regex-based tokenizer), horizontal rules, alignment, indentation
+- Lists: bulleted, numbered, nested, task lists (nested indentation/outdentation and removing list formatting from individual items are not yet reliable — see known issues)
+- Tables: insertion, add/remove rows/columns, merge/split cells (adjacent horizontal cells only), header rows/columns, cell alignment and background colors, resizable columns
 - Images/media: upload, URL insertion, drag-and-drop, resizing, alignment, captions/alt text, video embedding
-- Links: insert/edit/remove, configurable target, auto URL detection
+- Links: insert/edit/remove, auto URL detection (links currently render with `target="_blank"`; configurable link targets are not implemented)
 - Editing: undo/redo, find/replace, keyboard shortcuts, word/char counts, clipboard, paste-as-plain-text, clean paste, HTML source editing, fullscreen
 - Advanced: autosave, import/export, markdown shortcuts, mentions, slash commands, comments, track changes with accept/reject
-- UI: configurable toolbar groups, dropdown menus, contextual toolbars, accessible dialogs/popovers, tooltips, light/dark themes, classic/inline/distraction-free modes
+- UI: configurable toolbar groups, dropdown menus, contextual toolbars, accessible dialogs/popovers, tooltips, light/dark themes, distraction-free mode (classic and inline modes are not fully implemented)
 - Security: sanitized imported/pasted HTML, XSS prevention, upload validation, unsafe URL rejection
 
 ## Installation
@@ -55,7 +65,7 @@ editor.on('change', (doc) => console.log('changed'));
 
 ## Configuration
 
-The React component accepts props such as `content`, `onChange`, `darkMode`, `showToolbar`, `showStatusBar`, `toolbarGroups`, and `mode` (classic / inline / distraction-free). See [docs/API.md](docs/API.md) for the full reference.
+The React component accepts props such as `content`, `onChange`, `darkMode`, `showToolbar`, `showStatusBar`, `distractionFree`, `toolbarGroups` and `readOnly`. See [docs/API.md](docs/API.md) for the full reference. Note: classic and inline editor modes are not fully implemented; only distraction-free mode is available.
 
 The core `Editor` accepts options including initial content, plugins, storage backends and event listeners. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
@@ -77,11 +87,28 @@ pnpm build         # demo build
 pnpm build:lib     # library build (dist-lib/) + type declarations
 ```
 
-## Known limitations
+## Known issues and limitations
 
-- Beta quality: not yet production-hardened. Firefox e2e coverage is blocked in the current environment.
-- Syntax highlighting is a regex-based tokenizer, not a full parser.
-- Some table/list e2e scenarios remain partially covered.
+**Confirmed defects**
+
+- Removing list formatting from an individual list item can discard surrounding list items (independently reproduced with a three-item list).
+- Nested list indentation and outdentation do not yet reliably preserve expected hierarchy and surrounding content.
+- Table merging is limited to adjacent horizontal cells.
+- Table splitting has limitations with complex row and column spans.
+
+**Incomplete functionality**
+
+- Classic and inline editor modes are not fully implemented (only distraction-free mode is available).
+- Configurable list styles remain incomplete (bullet/numbered/task supported via commands; no UI for custom styles such as dash or roman).
+- Configurable link targets are not implemented; links currently render with `target="_blank"`.
+- Syntax highlighting uses a regex-based tokenizer, not a full parser.
+
+**Unverified behaviour / limitations**
+
+- Microsoft Word and Google Docs paste compatibility has not been comprehensively verified.
+- Firefox compatibility remains unverified.
+- Some automated test assertions require further strengthening.
+- Large-document performance has not been comprehensively tested.
 
 ## AI development transparency
 

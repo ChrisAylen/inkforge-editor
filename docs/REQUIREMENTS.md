@@ -14,7 +14,7 @@ Status legend: **Fully implemented & verified** | **Implemented, insufficiently 
 |---|---|---|
 | All six heading levels | Fully implemented & verified | H1-H6 in toolbar block dropdown; schema/serialize/markdown support all levels |
 | Code block syntax highlighting | Fully implemented & verified | Regex-based tokenizer (javascript/typescript/python/css/json/bash/html/plaintext); token spans with .rte-token-* styles; unit tests pass |
-| Nested lists | Fully implemented & verified | indent() wraps list-item content in nested list; outdent() unwraps; unit tests pass |
+| Nested lists | Partially implemented / defective | indent()/outdent() wrap/unwrap nested lists; known defect: nested indentation/outdentation does not reliably preserve hierarchy and surrounding content |
 | Configurable list styles | Partially implemented | bullet/numbered/task supported via commands; no UI for custom styles (e.g. dash, roman) |
 | Table row/column manipulation | Implemented, insufficiently tested | add/remove row/col commands exist + toolbar buttons; no e2e tests for the commands |
 | Cell merging and splitting | Implemented, insufficiently tested | mergeTableCells/splitTableCells exist + toolbar buttons; no e2e tests |
