@@ -110,9 +110,26 @@ pnpm build:lib     # library build (dist-lib/) + type declarations
 - Some automated test assertions require further strengthening.
 - Large-document performance has not been comprehensively tested.
 
-## AI development transparency
+## Developed with locally hosted AI
 
-This application was developed using AI-assisted software engineering. The primary development model was Inkling 2 Mini, hosted locally using Unsloth Studio and DeepSeek Harness. Requirements, development direction, review and acceptance testing were provided by the project maintainer. The application is an independent implementation and does not incorporate CKEditor as its editing engine.
+This project was developed as an experiment in autonomous
+software engineering using entirely locally hosted AI for its
+application implementation.
+
+The primary development model was Inkling 2 Mini, running on an
+Apple MacBook Pro with an M1 Max processor and 64 GB of unified
+memory, using Unsloth Studio and DeepSeek Harness.
+
+The application was built, tested and progressively refined using
+local inference rather than cloud-hosted coding models.
+
+The project maintainer provided requirements, architectural
+direction, development oversight, review and manual acceptance
+testing.
+
+This project demonstrates the potential of locally hosted
+open-weight AI models to undertake substantial software
+engineering tasks on consumer hardware.
 
 ## Licensing and attribution
 

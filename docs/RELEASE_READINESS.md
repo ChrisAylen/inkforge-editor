@@ -1,7 +1,13 @@
 # Public Release Readiness Assessment
 
 **Date:** 2026-12-02
+**Last updated:** release-readiness corrections (CI Node 24, Feather attribution, AI disclosure)
 **Status:** Experimental release candidate — NOT published.
+
+## Release-readiness corrections
+- CI workflow uses Node.js 24 (pnpm 11.24.0 requires Node >= 22.13); setup order (pnpm/action-setup before actions/setup-node with cache: pnpm) retained.
+- Feather Icons attribution updated to exact upstream notice: Copyright (c) 2013-2023 Cole Bemis; MIT licence retained; src/react/icons.tsx provenance header consistent.
+- README AI section renamed to "Developed with locally hosted AI" with updated disclosure.
 
 ## Verified findings
 - Unit tests: 190/190 passing (12 files).

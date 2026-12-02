@@ -3,7 +3,7 @@
  *
  * Provenance:
  * - The following icons are derived from Feather Icons (https://feathericons.com),
- *   licensed under the MIT License (c) Cole Bemis and other contributors:
+ *   licensed under the MIT License — Copyright (c) 2013-2023 Cole Bemis:
  *   BoldIcon, ItalicIcon, UnderlineIcon, StrikethroughIcon, LinkIcon,
  *   AlignLeftIcon, AlignCenterIcon, AlignRightIcon, AlignJustifyIcon, IndentIcon,
  *   OutdentIcon, ImageIcon, VideoIcon, CodeIcon, HorizontalRuleIcon, UndoIcon,

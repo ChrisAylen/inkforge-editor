@@ -7,7 +7,7 @@ depends on the following third-party components:
 
 - Source: https://feathericons.com (https://github.com/feathericons/feather)
 - License: MIT
-- Copyright: (c) Cole Bemis and other contributors
+- Copyright: Copyright (c) 2013-2023 Cole Bemis
 - Use: toolbar SVG icons in `src/react/icons.tsx` (see the provenance header in
   that file for the exact icons derived from Feather).
 
