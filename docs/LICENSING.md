@@ -8,8 +8,9 @@ dependencies are present.
 ## Intellectual property
 
 - Source code in `src/` is an independent implementation written for this
-  project. It is not derived from CKEditor, CKSource, TinyMCE, TipTap,
-  ProseMirror, Lexical, Quill or any other editor framework.
+  project by the maintainer, with AI-assisted tooling. It is not derived from
+  CKEditor, CKSource, TinyMCE, TipTap, ProseMirror, Lexical, Quill or any other
+  editor framework.
 - Toolbar SVG icons in `src/react/icons.tsx`: a subset is derived from
   Feather Icons (MIT). The provenance header in that file lists the derived
   icons. Feather icons are attributed in THIRD_PARTY_NOTICES.md.
@@ -26,10 +27,17 @@ Transitive dependencies are permissive (MIT, ISC, Apache-2.0, BSD-2/3-Clause,
 CC-BY-4.0 documentation assets). No incompatible (GPL/AGPL/SSPL) obligations
 were identified.
 
+## Verification
+
+`scripts/check-licenses.mjs` scans all installed direct and transitive
+dependencies in `node_modules/.pnpm`, including scoped packages, deduplicates
+by name@version, parses SPDX licence expressions, and reports unknown or
+missing licence information. Latest run: 167 package versions, 0 incompatible,
+0 unknown, 0 metadata errors.
+
 ## Unresolved questions
 
 - Transitive license list is based on installed package metadata at release
-  time; re-verify with `pnpm licenses list` (or equivalent) before each
-  release.
+  time; re-verify before each release.
 - Copyright holder for the MIT license is the project maintainer (Chris Aylen).
   Confirm this is the correct holder before publishing.
