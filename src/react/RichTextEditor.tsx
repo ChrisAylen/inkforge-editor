@@ -232,25 +232,6 @@ export const RichTextEditor: React.FC<RichTextEditorProps> = ({
   }, [renderContent, updateCounts, onChange, syncSelection]);
 
 
-  // Sync selection on document selectionchange events
-  useEffect(() => {
-    const handler = () => {
-        const el = contentRef.current;
-      if (!el) return;
-      const sel = window.getSelection();
-      if (!sel || sel.rangeCount === 0) return;
-      // Only sync if the selection is inside the contentEditable
-      let node: Node | null = sel.anchorNode;
-      while (node && node !== el) {
-        node = node.parentNode;
-      }
-      if (node !== el) return;
-      syncSelection();
-    };
-    document.addEventListener('selectionchange', handler);
-    return () => document.removeEventListener('selectionchange', handler);
-  }, [syncSelection]);
-
   const handleInput = useCallback(() => {
     const editor = editorRef.current;
     const el = contentRef.current;
@@ -364,6 +345,15 @@ export const RichTextEditor: React.FC<RichTextEditorProps> = ({
       position: { top: rect.top - 48, left: rect.left + rect.width / 2 - 100 },
     });
   }, [syncSelection]);
+
+  // Sync selection on document selectionchange events (also drives floating toolbar)
+  useEffect(() => {
+    const handler = () => {
+      handleSelectionChange();
+    };
+    document.addEventListener('selectionchange', handler);
+    return () => document.removeEventListener('selectionchange', handler);
+  }, [handleSelectionChange]);
 
   // Find/replace
   const handleFindReplace = useCallback((query: string) => {
